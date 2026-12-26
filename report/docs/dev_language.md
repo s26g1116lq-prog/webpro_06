@@ -78,7 +78,7 @@ stateDiagram-v2
 `languages` をテンプレートに渡し，ID，言語名，登場年を表で表示する．言語名が詳細へのリンクになっている．
 
 ### 詳細（GET /language/:id）
-`:id` と `id` が一致するデータを `find` で探し，全項目を表示する．見つからない場合は404のエラーページを表示する．
+`:id` と `id` が一致するデータを共通の関数 `searchIndex` で探し，全項目を表示する．`searchIndex` は `for` 文で配列を先頭から順に調べ，何番目にあるかを返す（ない場合は -1）．見つからない場合は404のエラーページを表示する．
 
 ### 新規登録フォーム（GET /language/create）
 静的ファイルの `/public/language_new.html` に移動させる．`/language/:id` より後に書くと `create` がIDとして扱われるため，必ず前に書く．

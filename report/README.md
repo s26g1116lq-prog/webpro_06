@@ -45,5 +45,7 @@ HTMLのフォームはGETとPOSTしか送信できない．そのため，変更
 |---|---|---|
 | FormData，URLSearchParams | フォームの入力内容をまとめて取り出し，URLエンコード形式に変換するブラウザの機能 | 項目数が違う3つのシステムで，同じ `rest.js` を使えるようにするため |
 | data属性（`data-url` など） | HTMLの要素に独自の値を持たせ，JavaScriptから読む仕組み | 送信先のURLをHTML側に書き，`rest.js` を共通にするため |
-| スプレッド構文（`...`） | オブジェクトの中身を別のオブジェクトに展開する書き方 | `id` と入力項目を1つのデータにまとめるため |
+| app.put，app.delete | PUTやDELETEの要求を受け取って処理する，Expressの機能 | 変更と削除を，REST APIの形に合わせたメソッドで実装するため |
+| preventDefault | ブラウザが普段行う動作（フォームの送信など）を止めるJavaScriptの機能 | 通常のフォーム送信を止め，代わりに `fetch` でPUTを送信するため |
+| location.href | 表示するページのURLをJavaScriptから変更する仕組み | 変更や削除に成功した後，詳細や一覧に移動するため |
 

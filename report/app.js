@@ -19,6 +19,14 @@ function isNumber(value) {
   return isFilled(value) && Number(value) >= 0 && Number.isFinite(Number(value));
 }
 
+// idが一致するデータが配列の何番目にあるか調べる（なければ -1）
+function searchIndex(list, id) {
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].id === Number(id)) return i;
+  }
+  return -1;
+}
+
 // エラーページを表示する
 function showError(res, status, message, back) {
   res.status(status).render("error", { message: message, back: back });
@@ -51,9 +59,10 @@ function checkOdakyu(body) {
     isFilled(body.rapid);
 }
 
-// 入力された項目からデータを作る（idは別に付ける）
-function readOdakyu(body) {
+// idと入力された項目から，1件分のデータを作る
+function makeOdakyu(id, body) {
   return {
+    id: id,
     code: body.code,
     name: body.name,
     kana: body.kana,
@@ -74,30 +83,30 @@ app.get("/odakyu/create", (req, res) => {
 
 // 編集フォーム
 app.get("/odakyu/edit/:id", (req, res) => {
-  const detail = stations.find((row) => row.id === Number(req.params.id));
-  if (!detail) return showError(res, 404, "指定された駅は見つかりません．", "/odakyu");
-  res.render("odakyu_edit", { data: detail });
+  const index = searchIndex(stations, req.params.id);
+  if (index === -1) return showError(res, 404, "指定された駅は見つかりません．", "/odakyu");
+  res.render("odakyu_edit", { data: stations[index] });
 });
 
 // 削除の確認ページ
 app.get("/odakyu/delete/:id", (req, res) => {
-  const detail = stations.find((row) => row.id === Number(req.params.id));
-  if (!detail) return showError(res, 404, "指定された駅は見つかりません．", "/odakyu");
-  res.render("odakyu_delete", { data: detail });
+  const index = searchIndex(stations, req.params.id);
+  if (index === -1) return showError(res, 404, "指定された駅は見つかりません．", "/odakyu");
+  res.render("odakyu_delete", { data: stations[index] });
 });
 
 // 詳細
 app.get("/odakyu/:id", (req, res) => {
-  const detail = stations.find((row) => row.id === Number(req.params.id));
-  if (!detail) return showError(res, 404, "指定された駅は見つかりません．", "/odakyu");
-  res.render("odakyu_detail", { data: detail });
+  const index = searchIndex(stations, req.params.id);
+  if (index === -1) return showError(res, 404, "指定された駅は見つかりません．", "/odakyu");
+  res.render("odakyu_detail", { data: stations[index] });
 });
 
 // 追加
 app.post("/odakyu", (req, res) => {
   const body = req.body || {};
   if (!checkOdakyu(body)) return showError(res, 400, "入力内容が正しくありません．", "/odakyu/create");
-  stations.push({ id: nextOdakyuId, ...readOdakyu(body) });
+  stations.push(makeOdakyu(nextOdakyuId, body));
   nextOdakyuId += 1;
   res.redirect(303, "/odakyu");  // 再読み込みによる二重登録を防ぐ
 });
@@ -105,16 +114,16 @@ app.post("/odakyu", (req, res) => {
 // 変更
 app.put("/odakyu/:id", (req, res) => {
   const body = req.body || {};
-  const index = stations.findIndex((row) => row.id === Number(req.params.id));
+  const index = searchIndex(stations, req.params.id);
   if (index === -1) return res.status(404).json({ message: "指定された駅は見つかりません．" });
   if (!checkOdakyu(body)) return res.status(400).json({ message: "入力内容が正しくありません．" });
-  stations[index] = { id: stations[index].id, ...readOdakyu(body) };
+  stations[index] = makeOdakyu(stations[index].id, body);
   res.json({ message: "変更しました．" });
 });
 
 // 削除
 app.delete("/odakyu/:id", (req, res) => {
-  const index = stations.findIndex((row) => row.id === Number(req.params.id));
+  const index = searchIndex(stations, req.params.id);
   if (index === -1) return res.status(404).json({ message: "指定された駅は見つかりません．" });
   stations.splice(index, 1);
   res.json({ message: "削除しました．" });
@@ -144,9 +153,10 @@ function checkPlanet(body) {
     isNumber(body.period);
 }
 
-// 入力された項目からデータを作る（idは別に付ける）
-function readPlanet(body) {
+// idと入力された項目から，1件分のデータを作る
+function makePlanet(id, body) {
   return {
+    id: id,
     name: body.name,
     type: body.type,
     diameter: Number(body.diameter),
@@ -167,30 +177,30 @@ app.get("/planet/create", (req, res) => {
 
 // 編集フォーム
 app.get("/planet/edit/:id", (req, res) => {
-  const detail = planets.find((row) => row.id === Number(req.params.id));
-  if (!detail) return showError(res, 404, "指定された惑星は見つかりません．", "/planet");
-  res.render("planet_edit", { data: detail });
+  const index = searchIndex(planets, req.params.id);
+  if (index === -1) return showError(res, 404, "指定された惑星は見つかりません．", "/planet");
+  res.render("planet_edit", { data: planets[index] });
 });
 
 // 削除の確認ページ
 app.get("/planet/delete/:id", (req, res) => {
-  const detail = planets.find((row) => row.id === Number(req.params.id));
-  if (!detail) return showError(res, 404, "指定された惑星は見つかりません．", "/planet");
-  res.render("planet_delete", { data: detail });
+  const index = searchIndex(planets, req.params.id);
+  if (index === -1) return showError(res, 404, "指定された惑星は見つかりません．", "/planet");
+  res.render("planet_delete", { data: planets[index] });
 });
 
 // 詳細
 app.get("/planet/:id", (req, res) => {
-  const detail = planets.find((row) => row.id === Number(req.params.id));
-  if (!detail) return showError(res, 404, "指定された惑星は見つかりません．", "/planet");
-  res.render("planet_detail", { data: detail });
+  const index = searchIndex(planets, req.params.id);
+  if (index === -1) return showError(res, 404, "指定された惑星は見つかりません．", "/planet");
+  res.render("planet_detail", { data: planets[index] });
 });
 
 // 追加
 app.post("/planet", (req, res) => {
   const body = req.body || {};
   if (!checkPlanet(body)) return showError(res, 400, "入力内容が正しくありません．", "/planet/create");
-  planets.push({ id: nextPlanetId, ...readPlanet(body) });
+  planets.push(makePlanet(nextPlanetId, body));
   nextPlanetId += 1;
   res.redirect(303, "/planet");  // 再読み込みによる二重登録を防ぐ
 });
@@ -198,16 +208,16 @@ app.post("/planet", (req, res) => {
 // 変更
 app.put("/planet/:id", (req, res) => {
   const body = req.body || {};
-  const index = planets.findIndex((row) => row.id === Number(req.params.id));
+  const index = searchIndex(planets, req.params.id);
   if (index === -1) return res.status(404).json({ message: "指定された惑星は見つかりません．" });
   if (!checkPlanet(body)) return res.status(400).json({ message: "入力内容が正しくありません．" });
-  planets[index] = { id: planets[index].id, ...readPlanet(body) };
+  planets[index] = makePlanet(planets[index].id, body);
   res.json({ message: "変更しました．" });
 });
 
 // 削除
 app.delete("/planet/:id", (req, res) => {
-  const index = planets.findIndex((row) => row.id === Number(req.params.id));
+  const index = searchIndex(planets, req.params.id);
   if (index === -1) return res.status(404).json({ message: "指定された惑星は見つかりません．" });
   planets.splice(index, 1);
   res.json({ message: "削除しました．" });
@@ -235,9 +245,10 @@ function checkLanguage(body) {
     isFilled(body.usage);
 }
 
-// 入力された項目からデータを作る（idは別に付ける）
-function readLanguage(body) {
+// idと入力された項目から，1件分のデータを作る
+function makeLanguage(id, body) {
   return {
+    id: id,
     name: body.name,
     year: Number(body.year),
     designer: body.designer,
@@ -258,30 +269,30 @@ app.get("/language/create", (req, res) => {
 
 // 編集フォーム
 app.get("/language/edit/:id", (req, res) => {
-  const detail = languages.find((row) => row.id === Number(req.params.id));
-  if (!detail) return showError(res, 404, "指定された言語は見つかりません．", "/language");
-  res.render("language_edit", { data: detail });
+  const index = searchIndex(languages, req.params.id);
+  if (index === -1) return showError(res, 404, "指定された言語は見つかりません．", "/language");
+  res.render("language_edit", { data: languages[index] });
 });
 
 // 削除の確認ページ
 app.get("/language/delete/:id", (req, res) => {
-  const detail = languages.find((row) => row.id === Number(req.params.id));
-  if (!detail) return showError(res, 404, "指定された言語は見つかりません．", "/language");
-  res.render("language_delete", { data: detail });
+  const index = searchIndex(languages, req.params.id);
+  if (index === -1) return showError(res, 404, "指定された言語は見つかりません．", "/language");
+  res.render("language_delete", { data: languages[index] });
 });
 
 // 詳細
 app.get("/language/:id", (req, res) => {
-  const detail = languages.find((row) => row.id === Number(req.params.id));
-  if (!detail) return showError(res, 404, "指定された言語は見つかりません．", "/language");
-  res.render("language_detail", { data: detail });
+  const index = searchIndex(languages, req.params.id);
+  if (index === -1) return showError(res, 404, "指定された言語は見つかりません．", "/language");
+  res.render("language_detail", { data: languages[index] });
 });
 
 // 追加
 app.post("/language", (req, res) => {
   const body = req.body || {};
   if (!checkLanguage(body)) return showError(res, 400, "入力内容が正しくありません．", "/language/create");
-  languages.push({ id: nextLanguageId, ...readLanguage(body) });
+  languages.push(makeLanguage(nextLanguageId, body));
   nextLanguageId += 1;
   res.redirect(303, "/language");  // 再読み込みによる二重登録を防ぐ
 });
@@ -289,16 +300,16 @@ app.post("/language", (req, res) => {
 // 変更
 app.put("/language/:id", (req, res) => {
   const body = req.body || {};
-  const index = languages.findIndex((row) => row.id === Number(req.params.id));
+  const index = searchIndex(languages, req.params.id);
   if (index === -1) return res.status(404).json({ message: "指定された言語は見つかりません．" });
   if (!checkLanguage(body)) return res.status(400).json({ message: "入力内容が正しくありません．" });
-  languages[index] = { id: languages[index].id, ...readLanguage(body) };
+  languages[index] = makeLanguage(languages[index].id, body);
   res.json({ message: "変更しました．" });
 });
 
 // 削除
 app.delete("/language/:id", (req, res) => {
-  const index = languages.findIndex((row) => row.id === Number(req.params.id));
+  const index = searchIndex(languages, req.params.id);
   if (index === -1) return res.status(404).json({ message: "指定された言語は見つかりません．" });
   languages.splice(index, 1);
   res.json({ message: "削除しました．" });
