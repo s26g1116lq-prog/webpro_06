@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の詳細</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1><%= data.name %>の詳細</h1>
+  <table>
+    <tr><th>ID</th><td><%= data.id %></td></tr>
+    <tr><th>言語名</th><td><%= data.name %></td></tr>
+    <tr><th>登場年</th><td><%= data.year %></td></tr>
+    <tr><th>設計者</th><td><%= data.designer %></td></tr>
+    <tr><th>型付け</th><td><%= data.typing %></td></tr>
+    <tr><th>主な用途</th><td><%= data.usage %></td></tr>
+  </table>
+  <p>
+    <a href="/language/edit/<%= data.id %>">編集</a>
+    <a href="/language/delete/<%= data.id %>">削除</a>
+    <a href="/language">一覧に戻る</a>
+  </p>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の削除</title>
+  <link rel="stylesheet" href="/public/style.css">
+  <script src="/public/rest.js" defer></script>
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1><%= data.name %>の削除</h1>
+  <p>「<%= data.name %>」を削除します．削除すると元に戻せません．</p>
+  <button id="delete-button" data-url="/odakyu/<%= data.id %>" data-next="/odakyu">削除する</button>
+  <p id="message"></p>
+  <p><a href="/odakyu/<%= data.id %>">削除せずに戻る</a></p>
+</body>
+</html>

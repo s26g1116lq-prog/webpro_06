@@ -1,0 +1,10 @@
+body { max-width: 720px; margin: 0 auto; padding: 16px; font-family: sans-serif; line-height: 1.6; }
+nav { padding-bottom: 8px; border-bottom: 1px solid #999; }
+nav a { margin-right: 12px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #999; padding: 6px 12px; text-align: left; }
+th { background: #eef3f8; }
+label { display: block; margin-top: 12px; }
+input { width: 100%; max-width: 360px; padding: 6px; box-sizing: border-box; }
+button { display: block; margin-top: 16px; padding: 6px 20px; }
+#message { color: #b00020; }

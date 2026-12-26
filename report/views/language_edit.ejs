@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+  <script src="/public/rest.js" defer></script>
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1><%= data.name %>の編集</h1>
+  <form id="edit-form" data-url="/language/<%= data.id %>" data-next="/language/<%= data.id %>">
+    <label for="name">言語名</label>
+    <input type="text" name="name" id="name" value="<%= data.name %>" required>
+    <label for="year">登場年</label>
+    <input type="number" min="0" step="any" name="year" id="year" value="<%= data.year %>" required>
+    <label for="designer">設計者</label>
+    <input type="text" name="designer" id="designer" value="<%= data.designer %>" required>
+    <label for="typing">型付け</label>
+    <input type="text" name="typing" id="typing" value="<%= data.typing %>" required>
+    <label for="usage">主な用途</label>
+    <input type="text" name="usage" id="usage" value="<%= data.usage %>" required>
+    <button type="submit">変更する</button>
+  </form>
+  <p id="message"></p>
+  <p><a href="/language/<%= data.id %>">変更せずに戻る</a></p>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の詳細</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1><%= data.name %>の詳細</h1>
+  <table>
+    <tr><th>ID</th><td><%= data.id %></td></tr>
+    <tr><th>惑星名</th><td><%= data.name %></td></tr>
+    <tr><th>分類</th><td><%= data.type %></td></tr>
+    <tr><th>直径（km）</th><td><%= data.diameter %></td></tr>
+    <tr><th>太陽からの距離（百万km）</th><td><%= data.distance %></td></tr>
+    <tr><th>公転周期（日）</th><td><%= data.period %></td></tr>
+  </table>
+  <p>
+    <a href="/planet/edit/<%= data.id %>">編集</a>
+    <a href="/planet/delete/<%= data.id %>">削除</a>
+    <a href="/planet">一覧に戻る</a>
+  </p>
+</body>
+</html>

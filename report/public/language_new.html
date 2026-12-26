@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>言語の新規登録</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1>言語の新規登録</h1>
+  <form action="/language" method="POST">
+    <label for="name">言語名</label>
+    <input type="text" name="name" id="name" placeholder="例：Python" required>
+    <label for="year">登場年</label>
+    <input type="number" min="0" step="any" name="year" id="year" placeholder="例：1991" required>
+    <label for="designer">設計者</label>
+    <input type="text" name="designer" id="designer" placeholder="例：Guido van Rossum" required>
+    <label for="typing">型付け</label>
+    <input type="text" name="typing" id="typing" placeholder="例：動的 または 静的" required>
+    <label for="usage">主な用途</label>
+    <input type="text" name="usage" id="usage" placeholder="例：データ分析，機械学習" required>
+    <button type="submit">登録する</button>
+  </form>
+  <p><a href="/language">一覧に戻る</a></p>
+</body>
+</html>

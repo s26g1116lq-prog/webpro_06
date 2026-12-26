@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>惑星の新規登録</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1>惑星の新規登録</h1>
+  <form action="/planet" method="POST">
+    <label for="name">惑星名</label>
+    <input type="text" name="name" id="name" placeholder="例：地球" required>
+    <label for="type">分類</label>
+    <input type="text" name="type" id="type" placeholder="例：岩石惑星" required>
+    <label for="diameter">直径（km）</label>
+    <input type="number" min="0" step="any" name="diameter" id="diameter" placeholder="例：12756" required>
+    <label for="distance">太陽からの距離（百万km）</label>
+    <input type="number" min="0" step="any" name="distance" id="distance" placeholder="例：149.6" required>
+    <label for="period">公転周期（日）</label>
+    <input type="number" min="0" step="any" name="period" id="period" placeholder="例：365.2" required>
+    <button type="submit">登録する</button>
+  </form>
+  <p><a href="/planet">一覧に戻る</a></p>
+</body>
+</html>

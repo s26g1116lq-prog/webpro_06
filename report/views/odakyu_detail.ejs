@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の詳細</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1><%= data.name %>の詳細</h1>
+  <table>
+    <tr><th>ID</th><td><%= data.id %></td></tr>
+    <tr><th>駅番号</th><td><%= data.code %></td></tr>
+    <tr><th>駅名</th><td><%= data.name %></td></tr>
+    <tr><th>読み方</th><td><%= data.kana %></td></tr>
+    <tr><th>乗り換え路線</th><td><%= data.change %></td></tr>
+    <tr><th>快速急行</th><td><%= data.rapid %></td></tr>
+  </table>
+  <p>
+    <a href="/odakyu/edit/<%= data.id %>">編集</a>
+    <a href="/odakyu/delete/<%= data.id %>">削除</a>
+    <a href="/odakyu">一覧に戻る</a>
+  </p>
+</body>
+</html>

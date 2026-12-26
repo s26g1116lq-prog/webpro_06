@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+  <link rel="stylesheet" href="/public/style.css">
+  <script src="/public/rest.js" defer></script>
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1><%= data.name %>の編集</h1>
+  <form id="edit-form" data-url="/planet/<%= data.id %>" data-next="/planet/<%= data.id %>">
+    <label for="name">惑星名</label>
+    <input type="text" name="name" id="name" value="<%= data.name %>" required>
+    <label for="type">分類</label>
+    <input type="text" name="type" id="type" value="<%= data.type %>" required>
+    <label for="diameter">直径（km）</label>
+    <input type="number" min="0" step="any" name="diameter" id="diameter" value="<%= data.diameter %>" required>
+    <label for="distance">太陽からの距離（百万km）</label>
+    <input type="number" min="0" step="any" name="distance" id="distance" value="<%= data.distance %>" required>
+    <label for="period">公転周期（日）</label>
+    <input type="number" min="0" step="any" name="period" id="period" value="<%= data.period %>" required>
+    <button type="submit">変更する</button>
+  </form>
+  <p id="message"></p>
+  <p><a href="/planet/<%= data.id %>">変更せずに戻る</a></p>
+</body>
+</html>

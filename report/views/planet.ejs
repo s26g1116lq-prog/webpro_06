@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>太陽系の惑星の一覧</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1>太陽系の惑星の一覧</h1>
+  <table>
+    <tr><th>ID</th><th>惑星名</th><th>分類</th></tr>
+    <% for (let row of data) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><a href="/planet/<%= row.id %>"><%= row.name %></a></td>
+        <td><%= row.type %></td>
+      </tr>
+    <% } %>
+  </table>
+  <p><a href="/planet/create">追加</a></p>
+</body>
+</html>

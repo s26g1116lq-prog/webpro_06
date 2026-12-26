@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>駅の新規登録</title>
+  <link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+  <nav><a href="/public/index.html">トップ</a> <a href="/odakyu">小田急線の駅</a> <a href="/planet">太陽系の惑星</a> <a href="/language">プログラミング言語</a></nav>
+  <h1>駅の新規登録</h1>
+  <form action="/odakyu" method="POST">
+    <label for="code">駅番号</label>
+    <input type="text" name="code" id="code" placeholder="例：OH12" required>
+    <label for="name">駅名</label>
+    <input type="text" name="name" id="name" placeholder="例：千歳船橋" required>
+    <label for="kana">読み方</label>
+    <input type="text" name="kana" id="kana" placeholder="例：ちとせふなばし" required>
+    <label for="change">乗り換え路線</label>
+    <input type="text" name="change" id="change" placeholder="なければ空欄">
+    <label for="rapid">快速急行</label>
+    <input type="text" name="rapid" id="rapid" placeholder="例：停車 または 通過" required>
+    <button type="submit">登録する</button>
+  </form>
+  <p><a href="/odakyu">一覧に戻る</a></p>
+</body>
+</html>
